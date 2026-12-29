@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function google() {
+   return request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.firebase.sign_in_provider == 'google.com';
+  }
+  function owner() {
+   return google() && request.auth.token.email == 'chirag.p.v12@gmail.com';
+  }
+  function self(uid) { return google() && request.auth.uid == uid; }
+  function openRegistration() {
+   return !exists(/databases/$(database)/documents/settings/access)
+    || get(/databases/$(database)/documents/settings/access).data.paused == false;
+  }
+  match /settings/access {
+   allow get: if google();
+   allow create, update: if owner() && request.resource.data.keys().hasOnly(['paused'])
+     && request.resource.data.paused is bool;
+  }
+  match /members/{uid} {
+   allow get: if self(uid) || owner();
+   allow list: if owner();
+   allow create: if self(uid) && (owner() || openRegistration())
+    && request.resource.data.keys().hasOnly(['email','blocked','admin'])
+    && request.resource.data.email == request.auth.token.email
+    && request.resource.data.admin == owner()
+    && request.resource.data.blocked == false;
+   allow update: if owner() && !self(uid) && resource.data.admin == false
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
+    && request.resource.data.blocked is bool;
+  }
+  match /planners/{uid} {
+   function active() {
+    return self(uid) && get(/databases/$(database)/documents/members/$(uid)).data.blocked == false;
+   }
+   function valid() {
+    return request.resource.data.keys().hasOnly(['json','version'])
+     && request.resource.data.json is string && request.resource.data.json.size() < 800000
+     && request.resource.data.version is int;
+   }
+   allow get: if active();
+   allow create: if active() && valid() && request.resource.data.version == 1;
+   allow update: if active() && valid() && request.resource.data.version == resource.data.version + 1;
+  }
+ }
+}

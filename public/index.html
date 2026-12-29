@@ -1,0 +1,109 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Alpine · Workout Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#222947;background:linear-gradient(120deg,#fff1e6,#e6e6fc 46%,#d2ebfa);font:16px system-ui;min-height:100vh;--card:#ffffffa6;--line:#48456720;--solid:white;--ink:#2a3058;--soft:#e6e3fc}
+body:before{content:'';position:absolute;inset:0 0 auto;height:clamp(410px,35vw,600px);background:linear-gradient(90deg,#fff4e3ab,transparent 65%),url(alps.webp) center 55%/cover;mask-image:linear-gradient(black 76%,transparent);z-index:-1}
+body.dark{background:#131933;color:#f9efff;--card:#262f55d9;--solid:#394168;--line:#ffffff22;--ink:#ecebff;--soft:#474975}
+.dark:before{filter:brightness(.5) hue-rotate(30deg);background-blend-mode:multiply;background-color:#8788d5}
+main{width:min(1140px,93%);margin:auto;padding:24px 0 60px}header,nav,.flex,.row,.sets,button,.days{display:flex;align-items:center;gap:10px}header,.flex,.row{justify-content:space-between}
+button,input{font:inherit;color:inherit;border:0;border-radius:30px;background:var(--card);padding:0 16px;height:42px;font-size:14px;font-weight:550;justify-content:center;cursor:pointer}button:hover{box-shadow:0 3px 12px #33365a27;transform:translateY(-1px)}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+strong,h1,h2,h3{font:normal 30px Georgia;margin:0;letter-spacing:-.04em}strong{display:flex;align-items:center;gap:9px;font-weight:bold}strong svg{width:40px;height:36px}h1{font-size:clamp(46px,5vw,78px);margin:8px 0}h2{font-size:32px}h3{font-size:25px}small{font-size:13px;opacity:.78}article{padding:64px 0 76px}article b{font-size:13px;letter-spacing:2px;text-transform:uppercase}article span{display:inline-block;background:var(--card);padding:7px 14px;border-radius:22px;font-size:14px}
+section{border:1px solid #ffffff87;border-radius:24px;background:var(--card);backdrop-filter:blur(22px);box-shadow:0 9px 26px #35316712,inset 0 1px #ffffff73;padding:24px}
+.days{margin-bottom:18px;padding:12px;display:grid;grid-template-columns:repeat(7,1fr)}.days button{height:76px;border-radius:16px;flex-direction:column;gap:6px;background:transparent;padding:0;font-size:16px}.days .on,.active{background:#2c3157;color:white;box-shadow:0 4px 12px #22254c33}.dark .on,.dark .active{background:#c9c6ff;color:#191f40}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:18px}aside{display:grid;gap:18px;align-content:start}.row{border-top:1px solid var(--line);padding:13px 0;min-height:67px}.row:first-of-type{margin-top:18px}.row b{font-weight:550}.sets{gap:6px}.sets button{background:var(--solid);border:1px solid var(--line);width:38px;height:38px;padding:0}.sets .done{background:#a8e1cf;color:#15473e}.meter{height:8px;border-radius:9px;background:var(--line);margin:18px 0;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#9992eb,#75cabb);border-radius:9px}
+aside section:first-child{background:linear-gradient(120deg,#ffd3bc90,#ffefc275),var(--card)}.dark aside section:first-child{background:var(--card)}.ring{width:125px;height:125px;background:conic-gradient(#827adc var(--p),var(--line) 0);border-radius:100%;display:grid;place-items:center;margin:18px auto}.ring div{width:109px;height:109px;background:var(--solid);border-radius:100%;display:grid;align-content:center;text-align:center}.ring b{font:30px Georgia}form{display:flex;gap:7px}input{width:100%;min-width:0;background:var(--solid);cursor:text}.bars{display:flex;justify-content:space-between;margin-top:20px}.bars button{flex-direction:column;padding:0;width:12%;height:auto;background:none}.bars i{height:76px;background:var(--line);width:17px;border-radius:16px;display:flex;align-items:end;overflow:hidden}.bars em{width:100%;background:linear-gradient(#aba2ff,#72ccc0);border-radius:12px}footer{text-align:center;margin-top:22px;font-size:13px}nav button{padding:0 12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.days button{font-size:14px}section{padding:18px}}
+@media(max-width:620px){main{padding-top:15px}strong{font-size:24px}strong svg{width:30px}nav{gap:4px}nav button{padding:0 9px}article{padding:48px 3px 62px}body:before{height:350px;background-position:62% center}.days{gap:2px;padding:6px;border-radius:18px}.days button{height:65px;border-radius:13px;font-size:16px}.days small{font-size:12px}.wide{display:none}aside{grid-template-columns:1fr}.sets{gap:4px}.row{flex-wrap:wrap}.sets button{width:40px;height:40px}.row b{font-size:15px;max-width:52%}.row:has(button:nth-child(5)) b{max-width:none}section{padding:16px}h2{font-size:26px}.grid,.days{margin-bottom:12px}.grid,aside{gap:12px}article b,article h1{text-shadow:0 1px 10px #fff}.dark article *{text-shadow:0 1px 10px #111}}
+@media(min-width:621px){.phone{display:none}}
+dialog{width:min(520px,95%);max-height:90dvh;border:0;border-radius:24px;padding:24px;background:var(--solid);color:inherit}dialog::backdrop{background:#10133170;backdrop-filter:blur(6px)}dialog input,select{background:var(--soft);color:inherit;border:0;border-radius:12px;padding:10px;font:inherit}dialog .flex{margin:12px 0}dialog form{display:block}dialog button{background:var(--soft)}dialog a{color:inherit}dialog input[type=number]{width:76px;flex:none}dialog p{overflow-wrap:anywhere}.days button{min-width:0}.wide{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}h2,.row b{overflow-wrap:anywhere;min-width:0}.sets{flex-wrap:wrap}.row{flex-wrap:wrap}.welcome{margin:15vh auto;max-width:490px;text-align:center}.welcome a{display:inline-block;padding:14px 22px;border-radius:32px;text-decoration:none}.welcome h1{font-size:44px}
+</style>
+<dialog id="modal"></dialog><main><header><strong><svg viewBox="0 0 32 28"><path d="M1 24 13 3l12 21H1M17 10l4-6 10 20h-6M8 12l4 2 3-3 4 3"/></svg>Alpine</strong><nav hidden style="display:none"><button aria-label="Previous week" onclick="move(-7)">❮</button><button onclick="date=new Date();render()">Today</button><button aria-label="Next week" onclick="move(7)">❯</button><button id=theme aria-label="Toggle night mode" onclick="night=!night;save();render()"></button></nav></header>
+<div id=app></div><footer id=notice>Connecting…</footer></main>
+<script>
+let names=['Lower','Push','Pull','Rest','Upper','Glutes, Biceps & Chest','Rest'], plan=[
+'Hack Squats|Leg Extensions|RDLs|Leg Curls|Standing Calves|Machine Crunch',
+'Incline Dumbbell Press|Pec Deck Fly|Shoulder Press|Overhead Cable Extensions|Single Arm Pushdowns|Lateral Raises|Cable Crunch',
+'Chest Supported Machine Rows|Lat Pulldowns|Wide Grip Cable Rows|Preacher Curls|Incline Dumbbell Curl|Reverse Pec Deck|Decline Sit Ups','',
+'Smith Machine Incline Press|Chest Supported Dumbbell Row|Flat Dumbbell Press|Reverse Pec Deck|Hammer Curls|Lateral Raises|Overhead Extensions',
+'Hyperextension|Cable Glute Machine|Chest Press Machine|Cable Fly|Cable Curls|Bayesian Curls|Lateral Raises',''].map(s=>s?s.split('|'):[])
+let counts=plan.map((a,i)=>a.map((x,j)=>i===0&&j===4?5:(i===1||i===4)&&j===5?4:3))
+let date=new Date(),db={},night=false
+
+let version=0,me,queue=Promise.resolve(),failed=false,pending=0
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function save(){
+ if(failed)return
+ const data=JSON.parse(JSON.stringify({db,plan,counts,names,night}))
+ notice.textContent='Saving…';pending++
+ queue=queue.then(async()=>{if(failed)return;await api('save',{version,data});version++;if(!--pending)notice.textContent='Saved to your account'}).catch(e=>{failed=true;notice.textContent='Not saved · '+e.message;alert(notice.textContent)})
+}
+window.onbeforeunload=e=>{if(pending&&!failed){e.preventDefault();e.returnValue=true}}
+function offset(n){let d=new Date(date);d.setDate(d.getDate()+n);return d}
+function move(n){date=offset(n);render()}
+const day=()=> (date.getDay()+6)%7,record=n=>db[offset(n-day()).toDateString()]??={sets:{},steps:0},size=(i,j)=>counts[i][j],total=i=>plan[i].reduce((a,x,j)=>a+size(i,j),0),count=i=>Object.values(record(i).sets).filter(Boolean).length
+function toggle(k){let s=record(day()).sets;s[k]=!s[k];save();render()}
+function logSteps(v){record(day()).steps=Number(v);save();render()}
+function render(){
+let i=day(),r=record(i),week=names.map((_,j)=>j),complete=week.filter(j=>total(j)&&count(j)===total(j)).length
+document.body.classList.toggle('dark',night)
+theme.innerHTML='<svg viewBox="0 0 24 24">'+(night?'<circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>':'<path d="M21 14A9.5 9.5 0 0 1 10 3a8 8 0 0 0 11 11Z"/>')+'</svg>'
+app.innerHTML=`<article><b>${date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><h1>My workout split</h1><span>✦ &nbsp; ${complete} of ${plan.filter(a=>a.length).length} workouts this week</span></article>
+<section class=days>${week.map(j=>{let d=offset(j-i);return `<button class="${j===i?'on':''}" onclick="move(${j-i})"><small>${d.toLocaleDateString('en',{weekday:'short'})} <span class=wide>${d.getDate()}</span></small><span class=wide>${esc(names[j])}</span><span class=phone>${d.getDate()}</span></button>`}).join('')}</section>
+<div class=flex style="margin-bottom:14px;flex-wrap:wrap"><button class=active onclick="editDay()">Edit weekly split</button><button onclick="account()">${me.admin?'Owner dashboard':'My account'}</button></div><div class=grid><section><div class=flex><h2>${esc(names[i])}${plan[i].length?'':' day'}</h2><small style="white-space:nowrap">${total(i)?count(i)+' / '+total(i)+' sets':''}</small></div>
+${total(i)?`<div class=meter><i style="width:${100*count(i)/total(i)}%"></i></div><small>${count(i)===total(i)?'Workout complete ✓':plan[i].length+' exercises · Tap each set to mark it done'}</small>
+${plan[i].map((x,j)=>`<div class=row><b>${esc(x)}</b><div class=sets>${Array.from({length:size(i,j)},(_,n)=>{let k=j+'-'+n;return `<button aria-label="${esc(x)} set ${n+1}" aria-pressed="${!!r.sets[k]}" class="${r.sets[k]?'done':''}" onclick="toggle('${k}')">${r.sets[k]?'✓':n+1}</button>`}).join('')}</div></div>`).join('')}`:`<p>No lifting scheduled. You can still log your daily steps.</p><button class=active onclick="move(1)">Tomorrow · ${esc(names[(i+1)%7])}</button>`}</section>
+<aside><section><div class=flex><h3>Daily steps</h3><small>Goal 10–12k</small></div><div class=ring style="--p:${Math.min(100,r.steps/100)}%"><div><b>${r.steps.toLocaleString()}</b><small>${r.steps>=10000?'Goal reached':'of 10,000'}</small></div></div>
+<form onsubmit="event.preventDefault();logSteps(this.elements.steps.value)"><input name=steps aria-label="Daily step total" type=number inputmode=numeric min=0 max=999999 placeholder="Step total" required><button class=active>Save</button><button type=button onclick="logSteps(${r.steps+1000})">+1,000</button></form></section>
+<section><div class=flex><h3>This week</h3><small>${week.reduce((a,j)=>a+count(j),0)} / ${week.reduce((a,j)=>a+total(j),0)} sets</small></div><div class=bars>${week.map(j=>`<button title="${esc(names[j])} · ${count(j)} sets" onclick="move(${j-i})"><i style="opacity:${total(j)?1:.25}"><em style="height:${100*count(j)/(total(j)||1)}%"></em></i>${'MTWTFSS'[j]}</button>`).join('')}</div></section></aside></div>`
+}
+const weekdays='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
+function show(title,body){
+ modal.innerHTML=`<div class=flex><h3>${title}</h3><button type=button aria-label="Close" onclick="modal.close()">✕</button></div>${body}`
+ if(!modal.open)modal.showModal()
+}
+function addRow(x='',n=3){
+ moves.insertAdjacentHTML('beforeend',`<div class=flex><input aria-label="Exercise" placeholder="Exercise" required maxlength=80 pattern=".*\\S.*" value="${esc(x)}"><input aria-label="Sets" type=number required min=1 max=20 value="${n}"><button type=button aria-label="Remove exercise" onclick="this.parentNode.remove()">−</button></div>`)
+}
+function editDay(i=day()){
+ show('Edit weekly split',`<form id=editor><select aria-label="Weekday" onchange="editDay(+this.value)">${weekdays.map((w,j)=>`<option value="${j}" ${j===i?'selected':''}>${w}</option>`).join('')}</select><p>Workout name</p><input id=labelDay maxlength=38 value="${esc(plan[i].length?names[i]:'')}" placeholder="e.g. Legs"><p>Exercises & sets</p><div id=moves></div><button type=button onclick="addRow();moves.lastChild.firstChild.focus()">+ Exercise</button><p><small>Remove all exercises for a rest day. Saving changes updates every ${weekdays[i]} and resets its set checkmarks across all weeks. Step totals stay intact.</small></p><button class=active>Save ${weekdays[i]}</button></form>`)
+ plan[i].forEach((x,j)=>addRow(x,counts[i][j]))
+ editor.onsubmit=e=>{
+ e.preventDefault()
+ let rows=[...moves.children],xs=rows.map(r=>r.children[0].value.trim()),ns=rows.map(r=>+r.children[1].value)
+ if(xs.length>40||xs.some(x=>!x))return alert('Use up to 40 named exercises.')
+ let changed=JSON.stringify([xs,ns])!==JSON.stringify([plan[i],counts[i]])
+ let logs=Object.keys(db).filter(k=>(new Date(k).getDay()+6)%7===i)
+ if(changed&&logs.some(k=>Object.values(db[k].sets).some(Boolean))&&!confirm('Clear existing set checkmarks for all '+weekdays[i]+'s?'))return
+ if(changed)logs.forEach(k=>db[k].sets={})
+ names[i]=xs.length?labelDay.value.trim()||'Workout':'Rest';plan[i]=xs;counts[i]=ns
+ modal.close();move(i-day());save()
+ }
+}
+function account(){
+ show(me.admin?'Owner dashboard':'My account',`<p>${esc(me.email)}</p><p>Free membership · Your planner syncs across devices. Reload to see changes from another device.</p><button onclick="navigator.clipboard.writeText(location.origin).then(()=>this.textContent='Link copied').catch(()=>prompt('Share this link',location.origin))">Copy invitation link</button><div id=team></div><p><button onclick="logout()">Sign out</button></p>`)
+ if(me.admin)manage()
+}
+async function manage(body={}){
+ const panel=document.getElementById('team')
+ try{
+ const {members,paused}=await api('admin',body)
+ panel.innerHTML=`<hr><p>Registration is ${paused?'paused':'open'}</p><button onclick="manage({paused:${!paused}})">${paused?'Resume':'Pause'} registration</button><h3 style="margin-top:24px">Members · ${members.length}</h3>`
+ members.forEach(m=>{
+ const row=document.createElement('div');row.className='flex';row.innerHTML=`<p style="min-width:0">${esc(m.email)}</p><button>${m.blocked?'Restore':'Suspend'}</button>`
+ row.lastChild.onclick=()=>{if(m.blocked||confirm('Suspend '+m.email+'?'))manage({id:m.id,blocked:!m.blocked})}
+ panel.append(row)
+ })
+ }catch(e){panel.textContent=e.message}
+}
+async function start(){
+ try{
+ me=await api('load');version=me.version
+ if(me.data)({plan,names,counts,db,night}=me.data)
+ document.querySelector('nav').style.display='flex'
+ if(!pending)notice.textContent='Saved to your account'
+ render()
+ }catch(e){
+ notice.textContent=''
+ app.innerHTML=`<section class=welcome><h3>Planner unavailable</h3><p>${esc(e.message)}</p><button onclick="location.reload()">Retry</button><button onclick="logout()">Switch account</button></section>`
+ }
+}
+</script><script type="module" src="cloud.js" onerror="notice.textContent='Could not load Firebase. Check your connection and reload.'"></script></html>
